@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rådsark – innlogging + grunnstruktur</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+  <!-- INNLOGGINGSSKJERM -->
+  <div id="login-screen" class="center-wrapper">
+    <div class="card">
+      <h1>Logg inn</h1>
+      <p class="subtitle">
+        Dette er bare en visuell innlogging – ethvert brukernavn og passord godtas.
+      </p>
+
+      <form id="login-form">
+        <div id="login-error" class="error-text">
+          Skriv inn et brukernavn for å fortsette.
+        </div>
+
+        <label for="username">Brukernavn</label>
+        <input id="username" type="text" autocomplete="off" />
+
+        <label for="password">Passord</label>
+        <input id="password" type="password" autocomplete="off" />
+
+        <button type="submit" class="btn-primary">Logg inn</button>
+
+        <p class="small-text">
+          I denne versjonen kontrolleres ikke passordet. Det er bare for syns skyld
+          og kan være hva som helst.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- HOVED-APP (vises etter "innlogging") -->
+  <div id="app-root">
+    <header>
+      <div class="app-title">Rådsark – arbeidsflate</div>
+      <div class="user-info">
+        Innlogget som: <span id="current-user-label"></span>
+      </div>
+    </header>
+
+    <!-- NAVIGASJON / FANER -->
+    <nav id="app-nav">
+      <button class="nav-btn active" data-target="page-dashboard">Dashboard</button>
+      <button class="nav-btn" data-target="page-stillinger">Stillinger</button>
+      <button class="nav-btn" data-target="page-kandidater">Kandidater</button>
+      <button class="nav-btn" data-target="page-arkiv">Arkiv</button>
+    </nav>
+
+    <main>
+      <!-- DASHBOARD -->
+      <section id="page-dashboard" class="app-page active">
+        <h2>Dashboard</h2>
+        <p>Her kommer oversikt over uker, statistikk, antall stillinger osv.</p>
+      </section>
+
+<!-- STILLINGER -->
+<section id="page-stillinger" class="app-page">
+  <h2>Stillinger</h2>
+  <p>Enkel registrering av stillinger (grunnlag for resten av systemet).</p>
+
+  <!-- Skjema for å legge til / oppdatere stilling -->
+  <form id="stilling-form" class="stilling-form">
+    <div class="form-row">
+      <div class="form-field">
+        <label for="stilling-id">Webcruiter ID / StillingID</label>
+        <input type="text" id="stilling-id" />
+      </div>
+      <div class="form-field">
+        <label for="stilling-tittel">Tittel</label>
+        <input type="text" id="stilling-tittel" />
+      </div>
+      <div class="form-field">
+        <label for="stilling-radsuke">Rådsuke</label>
+        <input type="number" id="stilling-radsuke" min="1" max="53" />
+      </div>
+    </div>
+    <button type="submit" class="btn-primary" style="width:auto; margin-top:0.5rem;">
+      Lagre stilling
+    </button>
+    <p id="stilling-form-help" class="small-text" style="margin-top:0.4rem;">
+      Ny stilling. Klikk på en rad i tabellen under for å redigere eller slette.
+    </p>
+  </form>
+
+  <!-- Liste over registrerte stillinger -->
+  <h3 style="margin-top:1.5rem;">Registrerte stillinger</h3>
+  <table class="stilling-table">
+    <thead>
+      <tr>
+        <th>StillingID</th>
+        <th>Tittel</th>
+        <th>Rådsuke</th>
+        <th>Status</th>
+        <th>Handlinger</th>
+      </tr>
+    </thead>
+    <tbody id="stilling-table-body">
+      <!-- fylles av JS -->
+    </tbody>
+  </table>
+    <!-- Detaljvisning for valgt stilling (åpnes med dobbeltklikk) -->
+    <div id="stilling-detail" class="stilling-detail hidden">
+      <h3>Detaljer for stilling</h3>
+      <p id="stilling-detail-header" class="small-text"></p>
+  
+      <form id="stilling-detail-form" class="stilling-detail-form">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="detail-antall">Antall stillinger</label>
+            <input type="number" id="detail-antall" min="1" />
+          </div>
+          <div class="form-field">
+            <label for="detail-kunngjort">Kunngjort (dato / tekst)</label>
+            <input type="text" id="detail-kunngjort" />
+          </div>
+          <div class="form-field">
+            <label for="detail-frist">Søknadsfrist (dato / tekst)</label>
+            <input type="text" id="detail-frist" />
+          </div>
+        </div>
+  
+        <div class="form-row">
+          <div class="form-field">
+            <label for="detail-dif">DIF</label>
+            <input type="text" id="detail-dif" />
+          </div>
+          <div class="form-field">
+            <label for="detail-bra">BRA</label>
+            <input type="text" id="detail-bra" />
+          </div>
+          <div class="form-field">
+            <label for="detail-ols">OLS</label>
+            <input type="text" id="detail-ols" />
+          </div>
+        </div>
+  
+        <!-- NY RAD: Rådsstatus + returuke -->
+        <div class="form-row">
+          <div class="form-field">
+            <label for="detail-radstatus">Rådsstatus</label>
+            <select id="detail-radstatus">
+              <option value="TIL_RAD">Til råd</option>
+              <option value="BEHANDLET_OK">Behandlet OK</option>
+              <option value="BEHANDLET_RETUR">Behandlet retur</option>
+              <option value="BEHANDLET_RETUR_OK">Behandlet retur OK</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="detail-returuke">Retur i uke</label>
+            <input type="number" id="detail-returuke" min="1" max="53" />
+            <p class="small-text">
+              Brukes når status er "Behandlet retur". Endres ikke når du senere setter "Behandlet retur OK".
+            </p>
+          </div>
+        </div>
+  
+        <div class="form-row">
+          <div class="form-field">
+            <label for="detail-krav-ma">Må-krav (tekstliste)</label>
+            <textarea id="detail-krav-ma" rows="3"></textarea>
+          </div>
+          <div class="form-field">
+            <label for="detail-krav-bor">Bør-krav (tekstliste)</label>
+            <textarea id="detail-krav-bor" rows="3"></textarea>
+          </div>
+        </div>
+  
+        <div class="form-row">
+          <div class="form-field">
+            <label for="detail-hensyn">Hensyn (typer / notat)</label>
+            <textarea id="detail-hensyn" rows="2"></textarea>
+          </div>
+        </div>
+  
+        <div style="margin-top:0.75rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="submit" class="btn-primary" style="width:auto;">
+            Lagre detaljer
+          </button>
+          <button type="button" id="detail-close-btn" class="btn-secondary">
+            Lukk
+          </button>
+        </div>
+  
+        <p class="small-text" style="margin-top:0.5rem;">
+          Disse feltene er grunnlag for vurdering og vises kun for denne stillingen.
+        </p>
+      </form>
+    </div>
+  
+</section>
+
+
+
+      <!-- KANDIDATER -->
+      <section id="page-kandidater" class="app-page">
+        <h2>Kandidater</h2>
+        <p>Her kommer kandidatlisten.</p>
+      </section>
+
+      <!-- ARKIV -->
+      <section id="page-arkiv" class="app-page">
+        <h2>Arkiv</h2>
+        <p>Her kommer arkiverte og retursaker.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- JAVASCRIPT-FILER -->
+  <script src="js/auth.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/ui-stillinger.js"></script>
+  <script src="js/app.js"></script>
+
+
+</body>
+</html>
+
